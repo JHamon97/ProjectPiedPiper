@@ -4,6 +4,10 @@ extends CharacterBody2D
 
 var _target_pos: Vector2
 
+var is_claimed : bool = false
+
+var movements : Array = []
+
 func set_up(sprite_texture: String) -> void:
 	while !sprite:
 		await get_tree().phystics_frame
