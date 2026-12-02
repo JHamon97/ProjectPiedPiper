@@ -4,14 +4,17 @@ extends Node2D
 @onready var flute_spawn_point: Marker2D = $MarkerFlute2D
 @onready var label: Label = $CanvasLayer/Label
 @onready var animated_sprite_direction = $TutorialNotes
-@onready var animated_sprite_player = $TutorialPlayer
+@onready var animated_sprite_player = $Path2D/PathFollow2D/TutorialPlayer
+@onready var pathway = $Path2D/PathFollow2D
 @onready var ui_scene: PackedScene = preload("res://UI/Recorder_UI/FluteUI.tscn")
+
 
 const A_sharp_flute = preload('res://Sprites/note_sprites_godot/A#_flute.png')
 const G_sharp_flute = preload('res://Sprites/note_sprites_godot/G#_flute.png')
 const G_flute = preload('res://Sprites/note_sprites_godot/G_flute.png')
 const F_flute = preload('res://Sprites/note_sprites_godot/F_flute.png')
 const blank_flute = preload('res://Sprites/note_sprites_godot/blank_flute.png')
+
 
 var current_step: int = 0
 var required_action: String = ""
@@ -26,7 +29,8 @@ var steps: Array[Dictionary] = [
 		'texture' : A_sharp_flute,
 		'note_direction': 'A#left',
 		'player_direction': 'left',
-		'move_direction': -800,
+		'progress_ratio': 0.00,
+		'move_direction': Vector2 (-1, 0),
 		'position': position.x
 	},
 		{
@@ -35,7 +39,8 @@ var steps: Array[Dictionary] = [
 		'texture' : F_flute,
 		'note_direction': 'Fdown',
 		'player_direction': 'down',
-		'move_direction': -800,
+		'progress_ratio': 0.25,
+		'move_direction': Vector2 (0, -1),
 		'position': position.y
 	},
 		{
@@ -44,7 +49,8 @@ var steps: Array[Dictionary] = [
 		'texture' : G_sharp_flute,
 		'note_direction': 'G#right',
 		'player_direction': 'right',
-		'move_direction': 800,
+		'progress_ratio': 0.50,
+		'move_direction': Vector2 (1, 0),
 		'position': position.x
 	},
 		{
@@ -53,9 +59,18 @@ var steps: Array[Dictionary] = [
 		'texture' : G_flute,
 		'note_direction': 'Gup',
 		'player_direction': 'up',
-		'move_direction': 800,
+		'progress_ratio': 0.75,
+		'move_direction': Vector2 (0, 1),
 		'position': position.y
 	},
+	{	'text' : 'Finished!',
+		'note' : '',
+		'texture' : G_flute,
+		'note_direction': 'Gup',
+		'player_direction': 'up',
+		'progress_ratio': 1.00,
+		'move_direction': Vector2 (0, 1),
+		'position': position.y}
 ]
 
 
@@ -73,7 +88,7 @@ func _ready() -> void:
 func on_note_started(event: NoteDetectEvent) -> void:
 	var step_data = steps[current_step]
 	var note = event.note_name
-	print("Note detected: ", note)
+	#print("Note detected: ", note)
 	if note == step_data['note']:
 		animated_sprite_direction.visible = true
 		animated_sprite_direction.play(step_data['note_direction'])
@@ -98,7 +113,7 @@ func start_step(index : int):
 		BlankFlute.texture = step_data['texture']
 		await get_tree().create_timer(0.75).timeout
 		
-		#this will break look if these two varables dont match
+		#this will break loop if these two varables dont match
 		if current_flute_id != while_id:
 			break
 		BlankFlute.texture = blank_flute
@@ -106,21 +121,32 @@ func start_step(index : int):
 
 	print(while_id)
 func advance_step():
+	var step_data = steps[current_step]
 	BlankFlute.texture = blank_flute
+	var player_direction = step_data['player_direction']
+	
 	#this will shut down the current while loop
 	#so we dont have multiple loops going on at once
+	player_movement()
+	animated_sprite_player.play(player_direction)
 	current_flute_id += 1
-	#player_movement()
 	start_step(current_step + 1)
 
-func player_movement(target_position: Vector2, Duration: float = 1.0):
+var can_move = false	
+func player_movement():
+	can_move = true
+
+#speed of player
+const speed = 0.25
+var is_moving: bool = true
+
+func _process(delta: float) -> void:
 	var step_data = steps[current_step]
-	
-	animated_sprite_player.play(step_data['player_direction'])
-	var tween = create_tween()
-	var target_x = step_data['position'] + step_data['move_direction']
-	tween.tween_property(self, "position", target_x, 0.5)
-	await tween.finished
+	if pathway.progress_ratio >= step_data['progress_ratio']:
+		can_move = false
+	if can_move == true:
+		pathway.progress_ratio += delta * speed
+
 
 func end_tutorial():
 	pass
