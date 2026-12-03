@@ -1,4 +1,4 @@
-class_name Logic extends Node
+extends Node
 
 #Note map of every note we want to use and its direction
 const note_map = {
@@ -19,7 +19,6 @@ func _ready() -> void:
 	var instance := ui_scene.instantiate()
 	add_child(instance)
 	instance.global_position = flute_spawn_point.global_position
-	#print(instance.global_position)
 	note_detector.detect_note_started.connect(on_note_started)
 
 #finds the correct direction in note map and puts values in note_input()

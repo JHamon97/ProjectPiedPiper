@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://b4lf070vohsm4"]
+
+[ext_resource type="Texture2D" uid="uid://bgprcsbw1vghe" path="res://Sprites/icon.svg" id="1_j2eeu"]
+[ext_resource type="Script" uid="uid://c4btiah0e1dth" path="res://testing_folder/test_rat.gd" id="1_y8okb"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yf5fn"]
+size = Vector2(125.5797, 126.22221)
+
+[node name="TestRat" type="CharacterBody2D" unique_id=215102776]
+position = Vector2(180.5, 79)
+scale = Vector2(0.5390625, 0.5625)
+script = ExtResource("1_y8okb")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=589679696]
+position = Vector2(115.94203, -5.3333335)
+texture = ExtResource("1_j2eeu")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2032997964]
+position = Vector2(115.94203, -5.333337)
+shape = SubResource("RectangleShape2D_yf5fn")

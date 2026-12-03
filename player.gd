@@ -1,3 +1,4 @@
+
 class_name Player extends CharacterBody2D
 const speed:int = 0.25
 const grid_size = 64
@@ -51,38 +52,3 @@ func grid_move() -> void:
 	var tween = create_tween()
 	tween.tween_property(self, "position", target_position, 0.5)
 	await tween.finished
-
-#all of this can be replaced by April
-#func follower_logic() -> void:
-#	if followers.is_empty:
-#		return
-#	_trail_points.push_front(global_position)
-#	var max_trail_points = (followers.size() + 1) * distance_spacing
-#	while _trail_points.size() > max_trail_points:
-#		_trail_points.pop_back()
-#	for i in followers.size():
-#		var trail_index = (i + 1) * distance_spacing
-#		if trail_index < _trail_points.size():
-#			followers[i]._target_pos = _trail_points[trail_index]
-
-#all of this can be replaced by April
-#func spawn_follower(sprite_texture: String, spawn_dir: Vector2 = Vector2.DOWN) -> void:
-#	var new_follower_scene: Node2D = RAT_SCENE_PRELOAD.instantiate()
-#	
-#	var base_pos: Vector2 = global_position
-#	if followers.size() > 0:
-#		base_pos = followers.back().global_position
-#	var spawn_pos: Vector2 = base_pos + (spawn_dir * grid_size)
-#	
-#	if _trail_points.is_empty():
-#		_trail_points.append(global_position)
-#	
-#	new_follower_scene.global_position = spawn_pos
-#	new_follower_scene._target_pos = spawn_pos
-#	_trail_points.append(spawn_pos)
-#	
-#	get_parent().add_child.call_deferred(new_follower_scene)
-#	new_follower_scene.set_up.call_deferred(sprite_texture)
-#	
-#	followers.append(new_follower_scene)
-#	
