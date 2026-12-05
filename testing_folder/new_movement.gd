@@ -21,18 +21,20 @@ const note_map = {
 @export var collider : CollisionShape2D
 
 var is_moving : bool = false
+#var starting_position : 
 var previous_position : Vector2 = Vector2.RIGHT
 var current_direction : Vector2 = Vector2.RIGHT ## current movement direction
 var next_direction : Vector2 = Vector2.RIGHT ## player_controlled next direction
 var movement_queue : Array[Vector2] = [Vector2.ZERO] ## 
 var tween : Tween
 var old_note_direction = "NULL"
+const MIN_X = -402.0
+const MAX_X = 144.0
+var is_out_of_bounds = false
+var has_spawned = false
 
 func _ready() -> void:
 	global_position = position.snapped(spawn_position * grid_size)
-	rat_spawn_method()
-
-
 
 func on_note_started(event: NoteDetectEvent) -> void:
 	var note = event.note_name
@@ -107,9 +109,3 @@ func do_animation() -> void:
 		anim.play("left")
 	if current_direction.x > 0:
 		anim.play("right")
-
-func rat_spawn_method():
-	var instance := rat_spawn.instantiate()
-	add_child(instance)
-	instance.add_to_group("tail")
-	
