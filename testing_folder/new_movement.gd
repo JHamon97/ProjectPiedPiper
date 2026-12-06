@@ -40,9 +40,11 @@ var old_note_direction = "NULL"
 #const MAX_X = 144.0
 var is_out_of_bounds = false
 var has_spawned = false
+var start_position: Vector2
 
 func _ready() -> void:
 	global_position = position.snapped(spawn_position * grid_size)
+	start_position = global_position
 	var instance := ui_scene.instantiate()
 	add_child(instance)
 	instance.global_position = flute_spawn_point.global_position
@@ -131,4 +133,12 @@ func spawn_dot() -> void: #added
 	var cell := player_cell
 	while cell == player_cell:
 		cell = Vector2i(randi() % grid_cells.x, randi() % grid_cells.y)
-	dot.global_position = grid_origin + Vector2(cell) * grid_size	
+	dot.global_position = grid_origin + Vector2(cell) * grid_size
+
+func reset_to_start() -> void:
+	if tween:
+		tween.kill()
+	global_position = start_position
+	current_direction = Vector2.RIGHT
+	next_direction = Vector2.RIGHT
+	is_moving = false
