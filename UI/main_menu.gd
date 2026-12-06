@@ -16,12 +16,18 @@ extends Control
 var speed = 0.3
 const note_map = {
 	"G": "ui_up",
+#	"E": "ui_down",
 	"F": "ui_down",
 	"D": "ui_accept",
 	"C#": "ui_accept"
 }
+#func _process(_delta: float) -> void:
+	#print(PitchDetectorServer.current_frequency, " ", PitchDetectorServer.current_energy)
+#var armed := false
 
-func _ready() -> void:
+func _ready() -> void:	
+	start_button.grab_focus.call_deferred()
+	note_detector.detect_note_started.connect(on_note_started)
 	
 	start_button.focus_entered.connect(func():
 		move_arrow(start_button)
@@ -34,13 +40,10 @@ func _ready() -> void:
 	exit_button.focus_entered.connect(func():
 		move_arrow(exit_button)
 		)
-
-	start_button.grab_focus.call_deferred()
-	note_detector.detect_note_started.connect(on_note_started)
-	#note_detector_threshold.detect_note_stopped.connect(on_note_ended)
-
+		
 #finds the correct direction in note map and puts values in note_input()
 func on_note_started(event: NoteDetectEvent) -> void:
+	print(Time.get_ticks_msec(), " STARTED ", event.note_name)
 	var note = event.note_name
 	print(note)
 	if note in note_map:
@@ -51,7 +54,7 @@ func on_note_started(event: NoteDetectEvent) -> void:
 			progress_circle.value = 0
 			trigger_ui_action(note_direction, false)
 
-		elif note == "F":
+		elif note == "F" or note == "E":
 			trigger_ui_action(note_direction, true)
 			timer.stop()
 			progress_circle.value = 0
@@ -84,26 +87,21 @@ func move_arrow(button: Control):
 	tween.tween_property(arrow, "global_position", target_position, speed)
 
 func _on_start_pressed() -> void:
-	print("Start button pressed")
-	
+	get_tree().change_scene_to_file('res://testing_folder/testing_overworld.tscn')
+
 func _on_tutorial_pressed() -> void:
-	print("tutorial button pressed")
+	get_tree().change_scene_to_file('res://Tutorial/tutorial1.tscn')
 
 func _on_exit_pressed() -> void:
 	get_tree().quit()
 
 func _on_timer_timeout():
 	progress_circle.value += 10.00
-	
- #if the user aborts the select note it resets the timer and progress loop
-#func on_note_ended(_event: NoteDetectEvent) -> void:
-#	print("Note stopped")
-##	timer.stop()
-#	progress_circle.value = 0
+
 func _on_texture_progress_bar_value_changed(value: float) -> void:
 	if value >= progress_circle.max_value:
 		do_action()
-		
+
 func do_action() -> void:
 	print("Progress bar is full!")
 	timer.stop()

@@ -15,7 +15,7 @@ var old_note_direction = "NULL"
 @onready var flute_spawn_point: Marker2D = $Marker2D
 
 func _ready() -> void:
-	#connects to plugin
+	#adds ui_flute to scene
 	var instance := ui_scene.instantiate()
 	add_child(instance)
 	instance.global_position = flute_spawn_point.global_position

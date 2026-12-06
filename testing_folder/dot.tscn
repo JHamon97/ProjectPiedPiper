@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://dye0s8imd5uom"]
+
+[ext_resource type="Script" uid="uid://colncj8cvc2m7" path="res://testing_folder/dot.gd" id="1_6blko"]
+[ext_resource type="Texture2D" uid="uid://bfgrwr8nd65nc" path="res://Sprites/note_sprites/collect_dot.png" id="1_swi4y"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_g4v7s"]
+radius = 13.038404
+
+[node name="Dot" type="Area2D" unique_id=1860764406]
+script = ExtResource("1_6blko")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=462459205]
+texture = ExtResource("1_swi4y")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2142339375]
+shape = SubResource("CircleShape2D_g4v7s")

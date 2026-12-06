@@ -71,7 +71,7 @@ func release_listening() -> void:
 	_listener_count -= 1
 	if _listener_count <= 0:
 		_listener_count = 0
-		_stop_capture()
+		#_stop_capture()    <- I commented this out
 
 
 ## Creates the capture bus with an AudioEffectCapture effect and mutes it.
@@ -87,7 +87,7 @@ func _create_capture_bus() -> int:
 func _start_capture() -> void:
 	if _mic_player != null:
 		return # Already capturing.
-
+		
 	var bus_index := AudioServer.get_bus_index(AUDIO_BUS_NAME)
 	if bus_index == -1:
 		# Create bus, add Capture effect, and mute it.
@@ -115,7 +115,6 @@ func _start_capture() -> void:
 		return
 
 	is_listening = true
-
 
 func _stop_capture() -> void:
 	if _mic_player != null:

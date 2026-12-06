@@ -46,12 +46,13 @@ texture = ExtResource("6_tkldc")
 physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_54o2s")
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_yf5fn"]
-radius = 20.0
-height = 118.0
+[sub_resource type="CircleShape2D" id="CircleShape2D_6blko"]
+radius = 28.01785
 
-[node name="test_main" type="Area2D" unique_id=40705090 node_paths=PackedStringArray("collider")]
+[node name="test_main" type="Area2D" unique_id=40705090 node_paths=PackedStringArray("player", "collider")]
+position = Vector2(-241, -111)
 script = ExtResource("1_a1vv3")
+player = NodePath("Area2D")
 is_player_controlled = true
 collider = NodePath("Area2D/CollisionShape2D")
 
@@ -68,24 +69,24 @@ tile_map_data = PackedByteArray("AAANAAUAAQAAAAAAAAANAAYAAQAAAAEAAAANAAcAAQAAAAI
 tile_set = ExtResource("3_j2bv7")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=192381446]
-position = Vector2(627, 458)
+position = Vector2(623, 382)
 script = ExtResource("5_mi2m6")
-speed = 2.0
+speed = 3.0
 is_player_controlled = true
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Area2D" unique_id=1505113751]
-position = Vector2(1, -9)
+position = Vector2(0, -4)
 scale = Vector2(0.4275862, 0.44378698)
 sprite_frames = ExtResource("5_tkldc")
 animation = &"down"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=400269844]
-position = Vector2(-1, -7)
-shape = SubResource("CapsuleShape2D_yf5fn")
+position = Vector2(-1, 45)
+shape = SubResource("CircleShape2D_6blko")
 debug_color = Color(0.30999047, 0.50241953, 0.9753491, 0.41960785)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=594675307]
-position = Vector2(636, 469)
+position = Vector2(608, 456)
 zoom = Vector2(0.7, 0.7)
 
 [node name="Marker2D" type="Marker2D" parent="." unique_id=453010127]

@@ -8,17 +8,25 @@ const note_map = {
 	"G": "up_note",
 	"F": "down_note"
 	}
+	
+#@onready var note_detector = $"NoteDetector"
 
 @onready var ui_scene: PackedScene = preload("res://UI/Recorder_UI/FluteUI.tscn")
-@onready var rat_spawn: PackedScene = preload("res://testing_folder/test_rat.tscn")
-#@onready var flute_spawn_point: Marker2D = $Marker2D
+@onready var flute_spawn_point: Marker2D = $Marker2D
+
+#new code
+@export var dot_scene: PackedScene = preload("res://testing_folder/dot.tscn")
+@export var player: GridBody2D
+@export var grid_cells := Vector2i(12,12)
+@export var grid_origin := Vector2.ZERO 
 
 @export var speed : float ## Grids/second
 @export var spawn_position : Vector2 ## Spawn position
 @onready var anim : AnimatedSprite2D = $AnimatedSprite2D # Animation with 'left', 'right', 'up', 'down'
-#@export var anim : AnimatedSprite2D ## Animation with 'left', 'right', 'up', 'down'
 @export var is_player_controlled : bool
 @export var collider : CollisionShape2D
+
+var dot: Area2D
 
 var is_moving : bool = false
 #var starting_position : 
@@ -28,13 +36,21 @@ var next_direction : Vector2 = Vector2.RIGHT ## player_controlled next direction
 var movement_queue : Array[Vector2] = [Vector2.ZERO] ## 
 var tween : Tween
 var old_note_direction = "NULL"
-const MIN_X = -402.0
-const MAX_X = 144.0
+#const MIN_X = -402.0
+#const MAX_X = 144.0
 var is_out_of_bounds = false
 var has_spawned = false
 
 func _ready() -> void:
 	global_position = position.snapped(spawn_position * grid_size)
+	var instance := ui_scene.instantiate()
+	add_child(instance)
+	instance.global_position = flute_spawn_point.global_position
+	
+	dot = dot_scene.instantiate()
+	add_child(dot)
+	dot.collected.connect(spawn_dot)
+	spawn_dot()
 
 func on_note_started(event: NoteDetectEvent) -> void:
 	var note = event.note_name
@@ -109,3 +125,10 @@ func do_animation() -> void:
 		anim.play("left")
 	if current_direction.x > 0:
 		anim.play("right")
+
+func spawn_dot() -> void: #added
+	var player_cell := Vector2i(((player.global_position - grid_origin) / grid_size).round())
+	var cell := player_cell
+	while cell == player_cell:
+		cell = Vector2i(randi() % grid_cells.x, randi() % grid_cells.y)
+	dot.global_position = grid_origin + Vector2(cell) * grid_size	

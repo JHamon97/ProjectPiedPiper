@@ -95,12 +95,8 @@ texture_progress = ExtResource("5_8ctay")
 script = ExtResource("4_4cwpn")
 metadata/_custom_type_script = "uid://dsnggnmc5iwky"
 
-[node name="NoteDetectorThreshold" type="Node" parent="." unique_id=1366969507]
-script = ExtResource("4_4cwpn")
-metadata/_custom_type_script = "uid://dsnggnmc5iwky"
-
 [node name="Timer" type="Timer" parent="." unique_id=582280295]
-wait_time = 0.157
+wait_time = 0.2
 
 [connection signal="pressed" from="Start" to="." method="_on_start_pressed"]
 [connection signal="pressed" from="Tutorial" to="." method="_on_tutorial_pressed"]
