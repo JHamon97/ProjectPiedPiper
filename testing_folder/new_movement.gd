@@ -13,6 +13,7 @@ const note_map = {
 
 @onready var ui_scene: PackedScene = preload("res://UI/Recorder_UI/FluteUI.tscn")
 @onready var flute_spawn_point: Marker2D = $Marker2D
+@onready var animated_sprite_direction: AnimatedSprite2D = $AnimatedSprite2D2
 
 #new code
 @export var dot_scene: PackedScene = preload("res://testing_folder/dot.tscn")
@@ -36,11 +37,9 @@ var next_direction : Vector2 = Vector2.RIGHT ## player_controlled next direction
 var movement_queue : Array[Vector2] = [Vector2.ZERO] ## 
 var tween : Tween
 var old_note_direction = "NULL"
-#const MIN_X = -402.0
-#const MAX_X = 144.0
 var is_out_of_bounds = false
 var has_spawned = false
-var start_position: Vector2
+var start_position = Vector2(300,280)
 
 func _ready() -> void:
 	global_position = position.snapped(spawn_position * grid_size)
@@ -121,12 +120,16 @@ func do_movement() -> void:
 func do_animation() -> void:
 	if current_direction.y < 0:
 		anim.play("up")
+		animated_sprite_direction.play("Gup")
 	if current_direction.y > 0:
 		anim.play("down")
+		animated_sprite_direction.play("Fdown")
 	if current_direction.x < 0:
 		anim.play("left")
+		animated_sprite_direction.play("A#left")
 	if current_direction.x > 0:
 		anim.play("right")
+		animated_sprite_direction.play("G#right")
 
 func spawn_dot() -> void: #added
 	var player_cell := Vector2i(((player.global_position - grid_origin) / grid_size).round())

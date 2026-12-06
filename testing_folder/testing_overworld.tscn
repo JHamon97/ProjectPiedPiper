@@ -7,6 +7,7 @@
 [ext_resource type="SpriteFrames" uid="uid://5c1r66ge38r5" path="res://Sprites/Sprite_frames/Player_sprite_frames.tres" id="5_tkldc"]
 [ext_resource type="Texture2D" uid="uid://dtwu3jngrfvw2" path="res://Sprites/note_sprites_godot/kitchen_block.png" id="6_tkldc"]
 [ext_resource type="Script" uid="uid://bpgbw6ghala4w" path="res://testing_folder/node_2d.gd" id="7_54o2s"]
+[ext_resource type="SpriteFrames" uid="uid://bfplneo6qjwl3" path="res://Sprites/Sprite_frames/Music_note_sprite_frames.tres" id="7_im00w"]
 [ext_resource type="Script" uid="uid://cqg0v78n3qme1" path="res://testing_folder/node_2d_2.gd" id="8_xmhfm"]
 [ext_resource type="Script" uid="uid://dp0lytv1dnfsk" path="res://testing_folder/node_2d_4.gd" id="9_4fikh"]
 [ext_resource type="Script" uid="uid://ds6tsh2154ehp" path="res://testing_folder/node_2d_3.gd" id="9_otx28"]
@@ -57,7 +58,7 @@ radius = 28.01785
 size = Vector2(891, 46)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yf5fn"]
-size = Vector2(44.5, 795.5)
+size = Vector2(44.5, 800)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_57qmd"]
 size = Vector2(891, 48)
@@ -69,6 +70,7 @@ size = Vector2(44, 797)
 position = Vector2(-241, -111)
 script = ExtResource("1_a1vv3")
 player = NodePath("Area2D")
+speed = 2.0
 is_player_controlled = true
 collider = NodePath("Area2D/CollisionShape2D")
 
@@ -85,16 +87,24 @@ tile_map_data = PackedByteArray("AAANAAUAAQAAAAAAAAANAAYAAQAAAAEAAAANAAcAAQAAAAI
 tile_set = ExtResource("3_j2bv7")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=192381446]
-position = Vector2(624.25, 380)
+position = Vector2(625.25, 440)
 script = ExtResource("5_mi2m6")
-speed = 3.0
+speed = 2.0
 is_player_controlled = true
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Area2D" unique_id=1505113751]
-position = Vector2(1.75, -4)
+position = Vector2(1.75, 9)
 scale = Vector2(0.4275862, 0.44378698)
 sprite_frames = ExtResource("5_tkldc")
 animation = &"down"
+
+[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="Area2D" unique_id=1723049071]
+position = Vector2(-3.2499995, -113)
+scale = Vector2(1.640625, 1.65625)
+sprite_frames = ExtResource("7_im00w")
+animation = &"A#left"
+frame = 3
+frame_progress = 0.4241145
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=400269844]
 position = Vector2(-1.25, 52)
@@ -102,7 +112,7 @@ shape = SubResource("CircleShape2D_6blko")
 debug_color = Color(0.30999047, 0.50241953, 0.9753491, 0.41960785)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=594675307]
-position = Vector2(619, 464)
+position = Vector2(620, 524)
 zoom = Vector2(0.5, 0.5)
 
 [node name="Marker2D" type="Marker2D" parent="." unique_id=453010127]
@@ -120,7 +130,7 @@ shape = SubResource("RectangleShape2D_g4v7s")
 script = ExtResource("8_xmhfm")
 
 [node name="LeftWall" type="CollisionShape2D" parent="Node2D2" unique_id=532424262]
-position = Vector2(170, 462.25)
+position = Vector2(171, 464)
 shape = SubResource("RectangleShape2D_yf5fn")
 
 [node name="Node2D3" type="Area2D" parent="." unique_id=170978894]
@@ -131,7 +141,7 @@ position = Vector2(591.5, 888)
 shape = SubResource("RectangleShape2D_57qmd")
 
 [node name="Node2D4" type="Area2D" parent="." unique_id=221213214]
-position = Vector2(362, 351)
+position = Vector2(363, 411)
 script = ExtResource("9_4fikh")
 
 [node name="RightWall" type="CollisionShape2D" parent="Node2D4" unique_id=179240060]
