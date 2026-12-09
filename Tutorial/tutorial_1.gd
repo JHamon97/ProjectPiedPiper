@@ -96,9 +96,6 @@ var steps: Array[Dictionary] = [
 		},
 ]
 func _ready() -> void:
-	
-	for method in tutorial_note_detector.get_method_list():
-		print(method["name"])
 	#launches live FluteUI
 	var instance := ui_scene.instantiate()
 	add_child(instance)

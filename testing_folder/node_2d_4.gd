@@ -5,5 +5,4 @@ func _ready() -> void:
 
 func _on_area_entered(area: Area2D) -> void:
 	if area is GridBody2D and area.is_player_controlled:
-		print("yoooooooooo")
 		area.reset_to_start()

@@ -14,6 +14,7 @@ const note_map = {
 @onready var ui_scene: PackedScene = preload("res://UI/Recorder_UI/FluteUI.tscn")
 @onready var flute_spawn_point: Marker2D = $Marker2D
 @onready var animated_sprite_direction: AnimatedSprite2D = $AnimatedSprite2D2
+@onready var label = $Label
 
 #new code
 @export var dot_scene: PackedScene = preload("res://testing_folder/dot.tscn")
@@ -39,7 +40,8 @@ var tween : Tween
 var old_note_direction = "NULL"
 var is_out_of_bounds = false
 var has_spawned = false
-var start_position = Vector2(300,280)
+var start_position = Vector2(260,260)
+var score = 0
 
 func _ready() -> void:
 	global_position = position.snapped(spawn_position * grid_size)
@@ -51,11 +53,13 @@ func _ready() -> void:
 	dot = dot_scene.instantiate()
 	add_child(dot)
 	dot.collected.connect(spawn_dot)
+	dot.collected.connect(add_point)
 	spawn_dot()
+	
+	label.text = "Total score = 0 / 10"
 
 func on_note_started(event: NoteDetectEvent) -> void:
 	var note = event.note_name
-	print("Note detected: ", note)
 
 	#Nested if statement, I dont like it but it works.
 	#This shuts "unpresses" finished notes and begins new ones.
@@ -145,3 +149,12 @@ func reset_to_start() -> void:
 	current_direction = Vector2.RIGHT
 	next_direction = Vector2.RIGHT
 	is_moving = false
+
+func add_point():
+	score += 1
+	label.text = "Total score %d / 10" % score
+	if score >= 10:
+		label.text = "Congrats!"
+		await get_tree().create_timer(2.0).timeout # Waits for 2 seconds
+		get_tree().change_scene_to_file('res://UI/main_menu.tscn')
+	
