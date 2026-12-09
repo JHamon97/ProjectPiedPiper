@@ -13,7 +13,7 @@ func button_array(array: Array) -> void:
 	for item in array:
 		var btn = Button.new()
 		btn.text = str(item)
-		btn.pressed.connect(_on_level_button_pressed.bind('res://UI/main_menu.tscn', i))
+		btn.pressed.connect(_on_level_button_pressed.bind('res://Tutorial/tutorial1.tscn', i))
 		add_child(btn)
 		i += 1
 func _on_level_button_pressed(scene_path: String, number: int) -> void:
